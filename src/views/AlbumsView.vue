@@ -38,6 +38,44 @@ const owned = ref(true)
   <div class="albums-page">
     <h1>Min albumsamling</h1>
 
+<h2>Lägg till album</h2>
+
+<form @submit.prevent="addAlbum">
+
+  <label for="title">Albumtitel</label>
+  <input
+    id="title"
+    v-model="title"
+    type="text"
+    required
+  >
+
+  <label for="artist">Artist</label>
+  <input
+    id="artist"
+    v-model="artist"
+    type="text"
+    required
+  >
+
+  <label for="year">Utgivningsår</label>
+  <input
+    id="year"
+    v-model="release_year"
+    type="number"
+    required
+  >
+
+  <label for="owned">Äger jag albumet?</label>
+  <select id="owned" v-model="owned">
+    <option :value="true">Ja</option>
+    <option :value="false">Nej</option>
+  </select>
+
+  <button type="submit">Lägg till album</button>
+
+</form>
+
     <section>
       <h2>Alla album</h2>
 
