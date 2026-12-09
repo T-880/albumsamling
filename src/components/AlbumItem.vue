@@ -8,8 +8,15 @@ defineProps({
 
 <template>
   <div class="album">
-    <h3>{{ album.title }}</h3>
-    <p>Artist: {{ album.artist }}</p>
-    <p>Utgivningsår: {{ album.release_year }}</p>
+    <div>
+      <h3>{{ album.title }}</h3>
+      <p>Artist: {{ album.artist }}</p>
+      <p>Utgivningsår: {{ album.release_year }}</p>
+      <p>{{ album.owned ? 'Ägs' : 'Önskas' }}</p>
+    </div>
+
+    <button @click="emit('delete-album', album.id)">
+      Radera
+    </button>
   </div>
 </template>
