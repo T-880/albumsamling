@@ -32,6 +32,41 @@ const title = ref('')
 const artist = ref('')
 const release_year = ref('')
 const owned = ref(true)
+
+// Lägg till album
+async function addAlbum() {
+  try {
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        title: title.value,
+        artist: artist.value,
+        release_year: Number(release_year.value),
+        owned: owned.value
+      })
+    })
+
+    if (!response.ok) {
+      throw new Error('Kunde inte lägga till album.')
+    }
+
+    // Töm formuläret
+    title.value = ''
+    artist.value = ''
+    release_year.value = ''
+    owned.value = true
+
+    // Hämta albumlistan på nytt
+    await getAlbums()
+
+  } catch (error) {
+    console.error(error)
+  }
+}
+
 </script>
 
 <template>
