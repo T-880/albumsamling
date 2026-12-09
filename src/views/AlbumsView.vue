@@ -1,6 +1,9 @@
 <template>
-  <div>
+  <div class="albums-page">
     <h1>Min albumsamling</h1>
-    <p>Här kommer mina album att visas.</p>
+
+    <section>
+      <h2>Alla album</h2>
+    </section>
   </div>
 </template>
