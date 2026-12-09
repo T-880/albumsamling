@@ -1,6 +1,30 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import AlbumItem from '../components/AlbumItem.vue'
+
+// API-adress
+const apiUrl = 'https://backend-ramverk.onrender.com/albums'
+
+// Hämta alla album
+async function getAlbums() {
+  try {
+    const response = await fetch(apiUrl)
+
+    if (!response.ok) {
+      throw new Error('Kunde inte hämta album.')
+    }
+
+    albums.value = await response.json()
+
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+// Hämta album när sidan öppnas
+onMounted(() => {
+  getAlbums()
+})
 
 // Reaktiv data
 const albums = ref([])
