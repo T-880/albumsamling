@@ -5,6 +5,16 @@ import AlbumItem from '../components/AlbumItem.vue'
 // API-adress
 const apiUrl = 'https://backend-ramverk.onrender.com/albums'
 
+// Reaktiv data
+const albums = ref([])
+const title = ref('')
+const artist = ref('')
+const release_year = ref('')
+const owned = ref(true)
+
+const errorMessage = ref('')
+const successMessage = ref('')
+
 // Hämta alla album
 async function getAlbums() {
   try {
@@ -25,13 +35,6 @@ async function getAlbums() {
 onMounted(() => {
   getAlbums()
 })
-
-// Reaktiv data
-const albums = ref([])
-const title = ref('')
-const artist = ref('')
-const release_year = ref('')
-const owned = ref(true)
 
 // Lägg till album
 async function addAlbum() {

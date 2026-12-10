@@ -1,9 +1,9 @@
-const emit = defineEmits(['delete-album'])
-
 <script setup>
 defineProps({
   album: Object
 })
+
+const emit = defineEmits(['delete-album'])
 </script>
 
 <template>
