@@ -26,7 +26,15 @@
 }
 
 .banner {
-  background-color: #333;
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.55)
+  ), url('/images/banner.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   color: white;
   padding: 100px 20px;
 }
