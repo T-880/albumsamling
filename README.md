@@ -1,38 +1,53 @@
-# albumsamling
+# Albumsamling – Vue.js
 
-This template should help get you started developing with Vue 3 in Vite.
+## Om projektet
 
-## Recommended IDE Setup
+Detta projekt är en webbapplikation som representerar en personlig albumsamling och mitt musikintresse.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Webbplatsen är byggd med Vue.js och använder ett REST API från föregående laboration för att hämta, lägga till och radera album.
 
-## Recommended Browser Setup
+### Publicerad webbplats
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+[Besök min albumsamling](https://albumsamling.vercel.app/)
 
-## Customize configuration
+### Webbplatsens sidor
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+Applikationen består av tre sidor:
 
-## Project Setup
+- **Hem:** Startsida med information om mitt musikintresse och en bannerbild.
+- **Albumsamling:** Visar registrerade album och gör det möjligt att lägga till och radera album.
+- **Om projektet:** En kort reflektion kring arbetet med Vue.js.
 
-```sh
+## Tekniker
+
+- Vue.js 3
+- JavaScript
+- Vue Router
+- Vite
+- HTML och CSS
+- Fetch API
+- REST API
+- Node.js och Fastify (backend)
+- SQLite (databas)
+
+## Installation
+
+Klona repositoryt från GitHub:
+
+```bash
+git clone https://github.com/T-880/albumsamling.git
+Gå till projektmappen:
+
+
+bash
+cd albumsamling
+Installera nödvändiga paket:
+
+
+bash
 npm install
-```
+Starta utvecklingsservern:
 
-### Compile and Hot-Reload for Development
 
-```sh
+bash
 npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
