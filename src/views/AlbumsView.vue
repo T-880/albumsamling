@@ -31,11 +31,6 @@ async function getAlbums() {
   }
 }
 
-// Hämta album när sidan öppnas
-onMounted(() => {
-  getAlbums()
-})
-
 // Lägg till album
 async function addAlbum() {
   errorMessage.value = ''
@@ -59,6 +54,7 @@ async function addAlbum() {
       throw new Error('Kunde inte lägga till album.')
     }
 
+    // Töm formuläret
     title.value = ''
     artist.value = ''
     release_year.value = ''
@@ -66,6 +62,7 @@ async function addAlbum() {
 
     successMessage.value = 'Albumet har lagts till!'
 
+    // Hämta albumlistan på nytt
     await getAlbums()
 
   } catch (error) {
@@ -73,62 +70,91 @@ async function addAlbum() {
   }
 }
 
+// Radera album
+async function deleteAlbum(id) {
+  errorMessage.value = ''
+  successMessage.value = ''
+
+  try {
+    const response = await fetch(`${apiUrl}/${id}`, {
+      method: 'DELETE'
+    })
+
+    if (!response.ok) {
+      throw new Error('Kunde inte radera album.')
+    }
+
+    successMessage.value = 'Albumet har raderats!'
+
+    // Hämta albumlistan på nytt
+    await getAlbums()
+
+  } catch (error) {
+    errorMessage.value = error.message
+  }
+}
+
+// Hämta album när sidan öppnas
+onMounted(() => {
+  getAlbums()
+})
 </script>
 
 <template>
   <div class="albums-page">
     <h1>Min albumsamling</h1>
 
-<h2>Lägg till album</h2>
+    <h2>Lägg till album</h2>
 
-<form @submit.prevent="addAlbum">
+    <form @submit.prevent="addAlbum">
 
-  <label for="title">Albumtitel</label>
-  <input
-    id="title"
-    v-model="title"
-    type="text"
-    required
-  >
+      <label for="title">Albumtitel</label>
+      <input
+        id="title"
+        v-model="title"
+        type="text"
+        required
+      >
 
-  <label for="artist">Artist</label>
-  <input
-    id="artist"
-    v-model="artist"
-    type="text"
-    required
-  >
+      <label for="artist">Artist</label>
+      <input
+        id="artist"
+        v-model="artist"
+        type="text"
+        required
+      >
 
-  <label for="year">Utgivningsår</label>
-  <input
-    id="year"
-    v-model="release_year"
-    type="number"
-    required
-  >
+      <label for="year">Utgivningsår</label>
+      <input
+        id="year"
+        v-model="release_year"
+        type="number"
+        required
+      >
 
-  <label for="owned">Äger jag albumet?</label>
-  <select id="owned" v-model="owned">
-    <option :value="true">Ja</option>
-    <option :value="false">Nej</option>
-  </select>
+      <label for="owned">Äger jag albumet?</label>
+      <select id="owned" v-model="owned">
+        <option :value="true">Ja</option>
+        <option :value="false">Nej</option>
+      </select>
 
-  <button type="submit">Lägg till album</button>
+      <button type="submit">Lägg till album</button>
 
-</form>
+    </form>
 
     <section>
       <h2>Alla album</h2>
 
-<p v-if="albums.length === 0">
-  Det finns inga album i samlingen ännu.
-</p>
+      <p v-if="albums.length === 0">
+        Det finns inga album i samlingen ännu.
+      </p>
 
-<AlbumItem
-  v-for="album in albums"
-  :key="album.id"
-  :album="album"
-/>
+      <AlbumItem
+        v-for="album in albums"
+        :key="album.id"
+        :album="album"
+        @delete-album="deleteAlbum"
+      />
 
     </section>
   </div>
