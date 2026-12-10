@@ -142,6 +142,14 @@ onMounted(() => {
 
     </form>
 
+    <p v-if="successMessage" class="success">
+      {{ successMessage }}
+    </p>
+
+    <p v-if="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
     <section>
       <h2>Alla album</h2>
 
