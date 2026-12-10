@@ -27,7 +27,7 @@ async function getAlbums() {
     albums.value = await response.json()
 
   } catch (error) {
-    console.error(error)
+    errorMessage.value = error.message
   }
 }
 
@@ -38,6 +38,9 @@ onMounted(() => {
 
 // Lägg till album
 async function addAlbum() {
+  errorMessage.value = ''
+  successMessage.value = ''
+
   try {
     const response = await fetch(apiUrl, {
       method: 'POST',
@@ -56,17 +59,17 @@ async function addAlbum() {
       throw new Error('Kunde inte lägga till album.')
     }
 
-    // Töm formuläret
     title.value = ''
     artist.value = ''
     release_year.value = ''
     owned.value = true
 
-    // Hämta albumlistan på nytt
+    successMessage.value = 'Albumet har lagts till!'
+
     await getAlbums()
 
   } catch (error) {
-    console.error(error)
+    errorMessage.value = error.message
   }
 }
 
